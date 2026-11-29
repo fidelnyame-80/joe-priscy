@@ -1,0 +1,116 @@
+.programme{min-height:100vh;padding:clamp(12px,3vw,42px);background:radial-gradient(ellipse at top,#f7d7cd 0%,#fff4e5 48%,#f2d5cb 100%);color:#4c172b}
+.programme__frame{max-width:900px;margin:auto;background:#fffaf0;border:1px solid #d9b4a7;box-shadow:0 18px 65px #5b19301c;overflow:hidden}
+.programme__nav{display:flex;justify-content:space-between;align-items:center;padding:24px clamp(22px,6vw,65px);font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.programme__nav a:hover,.programme__footer a:hover{text-decoration:underline}
+.programme__nav span{font:500 24px var(--display)}.programme__nav i{color:#bf4567;font-family:var(--script)}
+.programme__hero{text-align:center;padding:55px 20px 85px;background:radial-gradient(circle at 50% 15%,#fff2b9 0,transparent 65%),#fae1d7;border-bottom:1px solid #dcb8a8}
+.programme__ornament{color:#b84a68;font-size:24px;letter-spacing:14px}.programme__eyebrow,.programme__date{font:600 12px var(--sans);letter-spacing:.26em}.programme__eyebrow{margin-top:35px}
+.programme__hero h1{font:400 clamp(52px,10vw,96px)/1.1 var(--display);margin:12px 0 18px;letter-spacing:-.045em}
+.programme__hero h1 em{font:400 .85em var(--script);color:#b74e6c}.programme__date{color:#97455b}
+.programme__rule{display:block;width:85px;height:1px;background:#bd6a7b;margin:34px auto 20px}
+.programme__script{font:400 clamp(43px,8vw,70px) var(--script);margin:0;color:#9b204b}
+.programme__intro{font:italic 22px/1.4 var(--serif);max-width:390px;margin:12px auto 0}
+.programme__body{padding:clamp(26px,7vw,80px)}
+.programme__section-title{text-align:center;margin:0 0 42px}.programme__section-title>span{font:600 12px var(--sans);color:#bb5572;letter-spacing:.2em}
+.programme__section-title h2{font:400 clamp(36px,6vw,60px) var(--display);margin:8px 0}.programme__section-title:after{content:"✦";display:block;color:#c97580;margin-top:15px}
+.programme__people{text-align:center;margin-bottom:38px}.programme__people h3,.programme__party h3{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.2em;color:#ad4966;margin:0 0 15px}
+.programme__people ul{list-style:none;padding:0;margin:0}.programme__people li,.programme__party p{font:400 23px/1.5 var(--serif);margin:0}
+.programme__party{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;text-align:center;padding:30px 0;border-top:1px solid #ead5ca;border-bottom:1px solid #ead5ca;margin-bottom:35px}
+.programme__columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:35px}
+.programme__section-title--ceremony{margin-top:85px}
+.programme__ceremony{list-style:none;padding:0;margin:0 auto;max-width:650px}.programme__ceremony li{display:grid;grid-template-columns:50px 1fr;gap:15px;align-items:baseline;border-bottom:1px solid #ead8cc;padding:17px 0;font:400 clamp(19px,3vw,24px)/1.3 var(--serif)}
+.programme__number{font:600 11px var(--sans);color:#b55370;letter-spacing:.08em}
+.programme__footer{text-align:center;background:#6e1735;color:#fff2e5;padding:55px 20px 60px}.programme__footer p{font:400 44px var(--script);margin:0}.programme__footer span{display:block;font:400 29px var(--display);margin:10px 0 35px}.programme__footer a{display:inline-block;border:1px solid #f3c3be;padding:14px 22px;font:600 11px var(--sans);letter-spacing:.13em}
+@media(max-width:560px){.programme__hero{padding:35px 18px 55px}.programme__nav{padding:18px}.programme__party,.programme__columns{grid-template-columns:1fr;gap:26px}.programme__people li,.programme__party p{font-size:21px}.programme__section-title--ceremony{margin-top:55px}}
+
+/* Larger programme eyebrow labels, headings and supporting copy */
+.programme__nav{font-size:clamp(14px,2vw,17px)}
+.programme__eyebrow,.programme__date{font-size:clamp(18px,2.8vw,24px);line-height:1.35;letter-spacing:.13em}
+.programme__intro{font-size:clamp(25px,3.6vw,32px);max-width:580px}
+.programme__section-title>span{font-size:clamp(17px,2.4vw,22px)}
+.programme__section-title h2{font-size:clamp(44px,7vw,72px)}
+.programme__people h3,.programme__party h3{font-size:clamp(18px,2.5vw,23px);line-height:1.3;letter-spacing:.08em}
+.programme__people li,.programme__party p{font-size:clamp(23px,3.4vw,30px);line-height:1.5}
+.programme__ceremony li{font-size:clamp(22px,3.3vw,29px)}
+.programme__number{font-size:clamp(16px,2vw,19px)}
+.programme__footer a{font-size:clamp(15px,2vw,18px)}
+
+/* Wedding hymn booklet */
+.programme__group-label{text-align:center;font:italic clamp(22px,3vw,29px)/1.3 var(--serif);color:#8e4660;margin:-20px auto 40px}
+.programme__section-title--hymns{margin-top:95px}
+.programme__hymn{max-width:650px;margin:0 auto 48px;padding:36px clamp(16px,4vw,42px);text-align:center;background:#fff3e9;border-top:2px solid #d9a4ae;border-bottom:2px solid #d9a4ae}
+.programme__hymn-kicker,.programme__hymn-chorus-label{font:700 clamp(16px,2.2vw,20px)/1.3 var(--sans);letter-spacing:.12em;color:#a34262;margin:0 0 12px}
+.programme__hymn h3{font:400 clamp(33px,5vw,51px)/1.15 var(--display);margin:0 0 30px}
+.programme__hymn-verse{font:400 clamp(23px,3.4vw,30px)/1.55 var(--serif);margin:0 auto 27px}
+.programme__hymn-chorus-label{margin-top:30px}
+.programme__hymn-note{font:italic clamp(22px,3vw,27px) var(--serif);margin:0}
+
+.programme__stanza{margin:30px auto 44px}.programme__stanza+.programme__stanza{padding-top:25px;border-top:1px solid #e4c3c5}.programme__hymn-link{display:inline-block;margin:25px auto 5px;padding:17px 24px;background:#751637;color:#fff9f1;border-radius:12px;font:700 clamp(19px,3vw,24px)/1.3 var(--sans);text-decoration:none}.programme__hymn-link:hover{background:#5d0e2b}
+
+/* Wedding programme contents menu */
+.programme{scroll-behavior:smooth}
+.programme__contents{padding:clamp(30px,5vw,55px) clamp(22px,7vw,85px);background:#fff3e8;text-align:center;border-bottom:1px solid #ead2ca}
+.programme__contents-eyebrow{font:700 clamp(15px,2.2vw,19px)/1.4 var(--sans);letter-spacing:.14em;color:#ae4c69;margin:0 0 7px}
+.programme__contents h2{font:400 clamp(39px,6vw,61px)/1.1 var(--display);margin:0 0 25px}
+.programme__contents-links{display:grid;gap:12px;max-width:650px;margin:auto}
+.programme__contents-links a{display:flex;align-items:center;gap:15px;min-height:68px;padding:16px clamp(15px,3vw,26px);background:#fffaf2;border:1px solid #ddb9b4;color:#641d3a;font:600 clamp(19px,3vw,25px)/1.25 var(--serif);text-align:left;text-decoration:none;transition:background .2s,transform .2s}
+.programme__contents-links a:hover,.programme__contents-links a:focus-visible{background:#f7dce0;transform:translateY(-2px)}
+.programme__contents-links a span:first-child{font:700 16px var(--sans);color:#b84c6c}
+.programme__contents-links a span:last-child{margin-left:auto;color:#ad4262}
+#functionaries,#ceremony,#hymns{scroll-margin-top:22px}
+@media(prefers-reduced-motion:no-preference){html:has(.programme){scroll-behavior:smooth}}
+
+/* Ceremony reads continuously; hymns appear at their actual place in the service. */
+.programme__ceremony>li.programme__ceremony-entry{display:block;padding:0;border:0}
+.programme__ceremony-item{display:grid;grid-template-columns:50px minmax(0,1fr);gap:15px;align-items:baseline;padding:17px 0;border-bottom:1px solid #ead8cc}
+.programme__hymn--inline{margin:24px auto 30px;max-width:100%;padding:30px clamp(12px,3vw,32px);border-top:2px solid #d9a4ae;border-bottom:2px solid #d9a4ae}
+.programme__ceremony>li .programme__hymn{font-size:inherit}
+.programme__ceremony>li .programme__hymn h3{font-size:clamp(30px,5vw,46px)}
+.programme__ceremony>li .programme__hymn-verse{font-size:clamp(21px,3vw,27px)}
+#hymns,#hymn-faithfulness{scroll-margin-top:20px}
+
+/* Compact, expandable photography order after the ceremony */
+#photography{scroll-margin-top:24px}
+.programme__photography{margin-top:clamp(48px,8vw,90px)}
+.programme__photography-intro{text-align:center;font:italic clamp(21px,3vw,27px)/1.4 var(--serif);color:#89566a;margin:0 auto 28px;max-width:560px}
+.programme__photography-details{max-width:720px;margin:auto;border:1px solid #d9b9b6;background:#fff8f1}
+.programme__photography-details summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px clamp(18px,4vw,34px);font:600 clamp(20px,3.5vw,28px)/1.25 var(--serif);color:#751637;list-style:none}
+.programme__photography-details summary::-webkit-details-marker{display:none}
+.programme__photography-details summary:focus-visible{outline:3px solid #b84c6c;outline-offset:3px}
+.programme__photography-chevron{font:400 36px/1 var(--serif);transition:transform .2s}
+.programme__photography-details[open] .programme__photography-chevron{transform:rotate(180deg)}
+.programme__photography-lead{margin:0;padding:20px 28px 8px;font:italic clamp(21px,3vw,26px) var(--serif);color:#92566a;border-top:1px solid #e9d1c9}
+.programme__photography-list{list-style:none;margin:0;padding:8px clamp(16px,4vw,32px) 24px}
+.programme__photography-list li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #efddd5;font:400 clamp(19px,2.8vw,25px)/1.35 var(--serif)}
+.programme__photography-list li:last-child{border-bottom:0}
+.programme__photography-list li span:first-child{font:700 15px/1.7 var(--sans);color:#ae5872}
+
+/* Always-visible right-edge programme navigator; no menu toggle required. */
+.programme__side-nav{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:3px;padding:8px 6px 8px 8px;background:rgba(101,24,53,.96);border-radius:16px 0 0 16px;box-shadow:0 8px 28px rgba(55,9,28,.24);backdrop-filter:blur(10px)}
+.programme__side-nav a{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 12px;color:#fffaf2;text-decoration:none;border-radius:9px;font:600 clamp(12px,1.5vw,15px)/1.2 var(--sans);white-space:nowrap;transition:background .2s}
+.programme__side-nav a:hover,.programme__side-nav a:focus-visible{background:#a84569;outline-offset:2px}
+.programme__side-number{color:#f5c4d0;font:700 11px/1.2 var(--sans)}
+@media(max-width:600px){.programme__side-nav{gap:2px;padding:6px 3px 6px 5px;border-radius:12px 0 0 12px}.programme__side-nav a{gap:5px;min-height:44px;padding:8px 7px;font-size:11px}.programme__side-number{font-size:10px}}
+
+/* Couple photograph only behind the Order of Service cover shown above the menu. */
+.programme__hero{position:relative;isolation:isolate;background:#f5dfd2 center 42% / cover no-repeat;color:#fffaf2;text-shadow:0 2px 15px rgba(38,10,23,.55)}
+.programme__hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(45,12,27,.53) 0%,rgba(54,14,31,.58) 48%,rgba(43,11,27,.75) 100%)}
+.programme__hero .programme__eyebrow,.programme__hero .programme__date,.programme__hero .programme__ornament,.programme__hero h1 em{color:#fff0dd}
+.programme__hero .programme__rule{background:rgba(255,244,226,.82)}
+.programme__hero .programme__script,.programme__hero .programme__intro{color:#fffaf2}
+@media(max-width:600px){.programme__hero{background-position:50% 38%}}
+
+/* Right-edge collapsed navigation: content is unobstructed until the guest taps MENU. */
+.programme__side-menu{position:fixed;top:50%;right:0;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;align-items:flex-end;max-width:min(78vw,240px)}
+.programme__side-menu>summary{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-height:58px;padding:10px 9px;color:#fffaf2;background:#681b3a;border-radius:12px 0 0 12px;box-shadow:0 5px 18px #3d0a2340;list-style:none;font:700 10px/1.1 var(--sans);letter-spacing:.05em;writing-mode:vertical-rl}
+.programme__side-menu>summary::-webkit-details-marker{display:none}
+.programme__side-menu>summary:focus-visible{outline:3px solid #efafc1;outline-offset:3px}
+.programme__side-menu>summary span:first-child{font-size:18px;line-height:1}
+.programme__side-menu:not([open]) .programme__side-nav{display:none}
+.programme__side-menu[open] .programme__side-nav{position:absolute;right:0;top:calc(100% + 6px);transform:none;max-width:min(78vw,240px);width:max-content}
+@media(max-width:600px){.programme__side-menu>summary{min-height:54px;padding:8px 6px}.programme__side-menu[open] .programme__side-nav a{font-size:12px;min-height:43px}}
+
+/* Deliberate, balanced photography dropdown indicator. */
+.programme__photography-chevron{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid #e0c4c6;border-radius:50%;background:#fff0ed;transition:transform .2s ease}
+.programme__photography-chevron svg{display:block;width:21px;height:21px}
+.programme__photography-details[open] .programme__photography-chevron{transform:rotate(180deg)}
