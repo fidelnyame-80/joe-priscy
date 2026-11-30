@@ -267,6 +267,7 @@
   .hero__date { margin-top: 18px; }
   .hero__scroll { margin-top: 1px; }
   .hero__visual { height: clamp(330px, 64svh, 560px); }
+  .hero__pause { right: auto; left: 14px; }
   .day-details__grid { grid-template-columns: 1fr; gap: 20px; padding: 0; border-bottom: 0; }
   .day-details__grid > section { padding: 20px 0 0; }
   .day-details__grid > section + section { border-top: 1px solid #ccb6a4; }
