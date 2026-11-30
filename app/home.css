@@ -40,14 +40,14 @@
   display: grid;
   justify-items: center;
   margin: 0;
-  font: 600 clamp(55px, 7.2vw, 109px)/.88 var(--display);
-  letter-spacing: -.065em;
+  font: 500 clamp(50px, 6.6vw, 96px)/.98 var(--sans);
+  letter-spacing: -.072em;
 }
 
 .hero__ampersand {
   margin-block: 6px 0;
   color: #935265;
-  font: 400 .72em/.95 var(--script);
+  font: 400 .52em/1.15 var(--sans);
   letter-spacing: 0;
 }
 
@@ -118,7 +118,7 @@
 .day-details h2,
 .wall-feature h2 {
   margin: 0;
-  font: 600 clamp(37px, 5.4vw, 73px)/1.03 var(--display);
+  font: 600 clamp(34px, 4.8vw, 66px)/1.06 var(--sans);
   letter-spacing: -.05em;
 }
 
@@ -259,11 +259,20 @@
 .wall-feature__button:hover { background: #471023; }
 .wall-feature__copy > .wall-feature__status { margin: 2px 0 0; font: 400 13px/1.5 var(--sans); }
 
+.home-page > main :is(h2, h3) {
+  font-family: var(--sans);
+}
+
+.home-page > main :is(h2, h3) em {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .hero__content { padding: 26px 16px 16px; }
   .hero__eyebrow { margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(47px, 12vw, 74px); }
+  .hero h1 { font-size: clamp(43px, 11.4vw, 70px); }
   .hero__date { margin-top: 18px; }
   .hero__scroll { margin-top: 1px; }
   .hero__visual { height: clamp(330px, 64svh, 560px); }
