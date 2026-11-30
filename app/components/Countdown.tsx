@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 type CountdownProps = { target: string };
 
@@ -8,23 +8,17 @@ function FlipCard({ value }: { value: string }) {
   const [display, setDisplay] = useState(value);
   const [previous, setPrevious] = useState(value);
   const [flipping, setFlipping] = useState(false);
-  const timeoutRef = useRef<number | null>(null);
-
-  useLayoutEffect(() => {
-    if (value === display) return;
-
+  if (value !== display) {
     setPrevious(display);
     setDisplay(value);
-    if (display !== "—") {
-      setFlipping(true);
-      if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = window.setTimeout(() => setFlipping(false), 730);
-    }
-  }, [value, display]);
+    setFlipping(display !== "—");
+  }
 
-  useEffect(() => () => {
-    if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
-  }, []);
+  useEffect(() => {
+    if (!flipping) return;
+    const timeout = window.setTimeout(() => setFlipping(false), 730);
+    return () => window.clearTimeout(timeout);
+  }, [value, flipping]);
 
   return (
     <span className={`countdown__flip${flipping ? " countdown__flip--active" : ""}`} aria-hidden="true">

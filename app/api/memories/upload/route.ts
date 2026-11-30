@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null);
   const type = typeof body?.type === "string" ? body.type : "";
   const size = body?.size;
-  const ext = mediaTypes[type];
+  const ext = Object.hasOwn(mediaTypes, type) ? mediaTypes[type] : undefined;
   if (!ext || !Number.isSafeInteger(size) || size <= 0 || size > (type.startsWith("video/") ? MAX_VIDEO : MAX_PHOTO))
     return NextResponse.json({ error: "Unsupported file type or size" }, { status: 400 });
   const path = `uploads/${crypto.randomUUID()}.${ext}`;
@@ -17,7 +17,16 @@ export async function POST(request: NextRequest) {
   const tokenHash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(deleteToken));
   const ownerHash = Array.from(new Uint8Array(tokenHash), b => b.toString(16).padStart(2, "0")).join("");
   try {
-    const uploadUrl = await getSignedUrl(r2(), new PutObjectCommand({ Bucket: bucket(), Key: path, ContentType: type }), { expiresIn: 120 });
+    const upload = new PutObjectCommand({
+      Bucket: bucket(),
+      Key: path,
+      ContentType: type,
+      ContentLength: size,
+    });
+    const uploadUrl = await getSignedUrl(r2(), upload, {
+      expiresIn: 120,
+      signableHeaders: new Set(["content-type"]),
+    });
     await r2().send(new PutObjectCommand({ Bucket: bucket(), Key: `ownership/${path.slice("uploads/".length)}.sha256`, Body: ownerHash, ContentType: "text/plain" }));
     return NextResponse.json({ path, url: publicUrl(path), uploadUrl, deleteToken });
   } catch {
