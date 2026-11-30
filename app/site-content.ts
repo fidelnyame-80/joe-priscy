@@ -68,7 +68,6 @@ export const storyPhotos: { src: string; alt: string; year: string; objectPositi
   { year: "Side by side", src: couplePhotos[7].src, alt: couplePhotos[7].alt },
   { year: "With love", src: couplePhotos[9].src, alt: couplePhotos[9].alt },
 ];
-export const storyTitle = { firstLine: "Our Years of", secondLine: "Friendship & Love" };
 
 export const colours = {
   title: "Burgundy, Butter & Navy",
