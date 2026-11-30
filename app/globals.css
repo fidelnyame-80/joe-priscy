@@ -152,7 +152,7 @@ a { color: inherit; text-decoration: none; }
 }
 .hero__photo {
   background-size: cover;
-  background-position: center bottom;
+  background-position: center 25%;
   will-change: opacity;
 }
 .hero__photo:not(.hero__photo--1) {

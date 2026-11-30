@@ -45,13 +45,13 @@ export const couplePhotos = [
   { src: "/joe-priscy-images/photo_4_2026-11-29_04-46-45.jpg", alt: "Joseph and Priscilla standing together" },
   { src: "/joe-priscy-images/photo_5_2026-11-29_04-46-45.jpg", alt: "Joseph and Priscilla dressed for an evening together" },
   { src: "/joe-priscy-images/photo_6_2026-11-29_04-46-45.jpg", alt: "Joseph and Priscilla standing together in yellow outfits on a garden bridge" },
-  { src: "/joe-priscy-images/photo_7_2026-11-29_04-46-45.jpg", alt: "Joseph and Priscilla smiling together" },
+  { src: "/joe-priscy-images/photo_7_2026-11-29_04-46-45.jpg", alt: "Joseph and Priscilla in yellow outfits by the river" },
   { src: "/joe-priscy-images/photo_8_2026-11-29_04-46-45.jpg", alt: "Joseph and Priscilla together in yellow outfits in the garden" },
   { src: "/joe-priscy-images/photo_9_2026-11-29_04-46-45.jpg", alt: "Joseph and Priscilla sharing a moment in yellow outfits by the water" },
   { src: "/joe-priscy-images/photo_10_2026-11-29_04-46-45.jpg", alt: "Joseph and Priscilla together" },
 ];
 
-export const heroPhotos = [couplePhotos[8], couplePhotos[6], couplePhotos[9]];
+export const heroPhotos = [couplePhotos[6], couplePhotos[7]];
 
 export const wallPhotos = [
   { ...couplePhotos[0], caption: "A little piece of us" },
