@@ -31,9 +31,7 @@ export default function PhotoGallery() {
     <div className="photo-gallery__chapters">
       <section className="photo-gallery__chapter" aria-labelledby="pre-wedding-heading">
         <div className="photo-gallery__chapter-heading">
-          <span className="photo-gallery__chapter-number" aria-hidden="true">01</span>
           <div>
-            <p>THE DAYS BEFORE FOREVER</p>
             <h3 id="pre-wedding-heading">Pre-wedding <em>Photoshoot</em></h3>
           </div>
         </div>
@@ -48,7 +46,6 @@ export default function PhotoGallery() {
               >
                 <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 42vw, 270px" unoptimized />
               </button>
-              <figcaption><span>{String(index + 1).padStart(2, "0")}</span> {coupleName}</figcaption>
             </figure>
           ))}
         </div>
@@ -56,9 +53,7 @@ export default function PhotoGallery() {
 
       <section className="photo-gallery__chapter" id="history" aria-labelledby="history-heading">
         <div className="photo-gallery__chapter-heading">
-          <span className="photo-gallery__chapter-number" aria-hidden="true">02</span>
           <div>
-            <p>THE STORY THAT BROUGHT US HERE</p>
             <h3 id="history-heading">Our <em>History</em></h3>
           </div>
         </div>
