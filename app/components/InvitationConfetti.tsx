@@ -16,7 +16,7 @@ export default function InvitationConfetti() {
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
-    const section = ref.current?.parentElement;
+    const section = ref.current?.closest(".wedding-invitation");
     if (!section) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {

@@ -131,9 +131,99 @@ a { color: inherit; text-decoration: none; }
 }
 .photo-slot--filled { background-size: cover; background-position: center; }
 
-.section-kicker {
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: end center;
+  height: 100svh;
+  min-height: 620px;
+  padding: 0 0 clamp(104px, 15vh, 142px);
+  overflow: hidden;
+  color: #fff7eb;
+  text-align: center;
+  background: #432631;
+}
+.hero__photos,
+.hero__photo {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+.hero__photo {
+  background-size: cover;
+  background-position: center 25%;
+  will-change: opacity;
+}
+.hero__photo:not(.hero__photo--1) {
+  opacity: 0;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(29 16 24 / 32%), rgb(29 16 24 / 40%) 48%, rgb(29 16 24 / 62%));
+  pointer-events: none;
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: min(100% - 32px, 620px);
+  padding: clamp(18px, 4cqw, 34px) 8px;
+  background: transparent;
+  text-shadow: 0 2px 20px rgb(23 10 18 / 55%);
+}
+.hero__eyebrow, .hero__scroll, .section-kicker {
   font: 600 clamp(9px, 2.3cqw, 13px)/1.4 var(--sans);
   letter-spacing: .24em;
+}
+.hero__eyebrow { margin: 0 0 1.8cqw; color: #f3dcc5; font-size: clamp(10px, 2.2cqw, 15px); letter-spacing: .2em; }
+.hero h1 {
+  margin: 0;
+  color: #fff7eb;
+  font: 400 clamp(36px, 8.6cqw, 68px)/1.12 var(--script);
+  letter-spacing: 0;
+  white-space: normal;
+}
+.hero__typewriter { white-space: normal; }
+.hero__letter {
+  position: relative;
+}
+.hero__letter--ampersand { font-size: .8em; }
+.hero__rule {
+  display: block;
+  width: 52px;
+  height: 1px;
+  margin: 2.4cqw auto;
+  background: #f2c6c2;
+}
+.hero__invitation { margin: 0; color: #fff7eb; font: italic clamp(16px, 3cqw, 21px)/1.3 var(--serif); }
+.hero__scroll {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 8px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #f3dcc5;
+  font-size: clamp(8px, 1.8cqw, 10px);
+  text-decoration: none;
+  text-shadow: 0 2px 10px rgb(23 10 18 / 65%);
+}
+.hero__scroll b { font: 400 19px/1 var(--display); }
+@media (max-width: 520px) {
+  .hero { min-height: 600px; }
+  .hero { padding-bottom: 104px; }
+  .hero__content { width: min(100% - 28px, 440px); padding: 20px 6px; }
+  .hero h1 { font-size: clamp(34px, 9.2cqw, 52px); }
+  .hero__eyebrow { font-size: 9px; }
 }
 
 .info-band {
@@ -476,12 +566,9 @@ a { color: inherit; text-decoration: none; }
 }
 .story-album__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   gap: 5cqw 2.5cqw;
-}
-@media (max-width: 720px) {
-  .story-album__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .story-album__print {
   position: relative;
@@ -493,7 +580,8 @@ a { color: inherit; text-decoration: none; }
 }
 .story-album__print:nth-child(even) { transform: rotate(2deg); }
 .story-album__print:nth-child(3n) { transform: rotate(-1deg); }
-.story-album__photo {
+.story-album__print:last-child:nth-child(3n + 1) { grid-column: 2; }
+.story-album__photo, .story-album__empty {
   position: relative;
   display: block;
   width: 100%;
@@ -511,6 +599,30 @@ a { color: inherit; text-decoration: none; }
   font: 700 clamp(12px, 2.8cqw, 20px)/1.1 var(--sans);
   letter-spacing: .08em;
   text-align: center;
+}
+.story-album__empty {
+  display: grid;
+  place-items: center;
+  border: 1px dashed #d4b6a6;
+  background: linear-gradient(145deg, #f3e7da, #e9d6c7);
+  color: #bb8d7c;
+}
+.story-album__empty span { font: 400 clamp(24px, 7cqw, 50px)/1 var(--serif); }
+.story-album__message { width: calc(100% + 3cqw); margin-inline: -1.5cqw; color: var(--ink); text-align: center; }
+.story-album__message-line {
+  margin: 0 0 1cqw;
+  font: 600 clamp(16px, 4.4cqw, 28px)/1.15 var(--display);
+}
+.story-album__message h4 {
+  margin: 0;
+  font: 600 clamp(18px, 5.4cqw, 34px)/1.15 var(--display);
+  letter-spacing: -.045em;
+}
+.story-album__message h4 span { display: block; }
+.story-album__signature {
+  margin: 1.5cqw 0 0;
+  color: var(--burgundy);
+  font: 400 clamp(18px, 4.4cqw, 28px)/1.1 var(--script);
 }
 .gallery-viewer {
   max-width: none;

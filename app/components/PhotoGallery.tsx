@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { couplePhotos, storyPhotos } from "../site-content";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { coupleName, couplePhotos, storyPhotos } from "../site-content";
 
 type Photo = { src: string; alt: string };
 type Selection = { photos: Photo[]; index: number };
@@ -23,11 +23,15 @@ export default function PhotoGallery() {
     });
   };
 
+  const slots = Array.from({ length: Math.max(8, storyPhotos.length) }, (_, index) => storyPhotos[index]);
+
   return (
     <div className="photo-gallery__chapters">
       <section className="photo-gallery__chapter" aria-labelledby="pre-wedding-heading">
         <div className="photo-gallery__chapter-heading">
+          <span className="photo-gallery__chapter-number" aria-hidden="true">01</span>
           <div>
+            <p>THE DAYS BEFORE FOREVER</p>
             <h3 id="pre-wedding-heading">Pre-wedding <em>Photoshoot</em></h3>
           </div>
         </div>
@@ -42,6 +46,7 @@ export default function PhotoGallery() {
               >
                 <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 42vw, 270px" unoptimized />
               </button>
+              <figcaption><span>{String(index + 1).padStart(2, "0")}</span> {coupleName}</figcaption>
             </figure>
           ))}
         </div>
@@ -49,31 +54,42 @@ export default function PhotoGallery() {
 
       <section className="photo-gallery__chapter" id="history" aria-labelledby="history-heading">
         <div className="photo-gallery__chapter-heading">
+          <span className="photo-gallery__chapter-number" aria-hidden="true">02</span>
           <div>
+            <p>THE STORY THAT BROUGHT US HERE</p>
             <h3 id="history-heading">Our <em>History</em></h3>
           </div>
         </div>
         <div className="story-album">
           <div className="story-album__grid">
-            {storyPhotos.map((photo, index) => (
-              <figure className="story-album__print" key={photo.src}>
-                <button
-                  className="story-album__photo"
-                  type="button"
-                  aria-label={`View ${photo.year} photo: ${photo.alt}`}
-                  onClick={() => setSelection({ photos: storyPhotos, index })}
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 720px) 45vw, 24vw"
-                    style={{ objectPosition: photo.objectPosition ?? "center" }}
-                    unoptimized
-                  />
-                </button>
-                <figcaption>{photo.year}</figcaption>
-              </figure>
+            {slots.map((photo, index) => (
+              <Fragment key={photo ? `${photo.year}-${photo.src}` : `empty-${index}`}>
+                {photo ? (
+                  <figure className="story-album__print">
+                    <button
+                      className="story-album__photo"
+                      type="button"
+                      aria-label={`View ${photo.year} photo: ${photo.alt}`}
+                      onClick={() => setSelection({ photos: storyPhotos, index })}
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(max-width: 720px) 28vw, 190px"
+                        style={{ objectPosition: photo.objectPosition ?? "center" }}
+                        unoptimized
+                      />
+                    </button>
+                    <figcaption>{photo.year}</figcaption>
+                  </figure>
+                ) : (
+                  <figure className="story-album__print story-album__print--empty" aria-hidden="true">
+                    <div className="story-album__empty"><span>♡</span></div>
+                    <figcaption>&nbsp;</figcaption>
+                  </figure>
+                )}
+              </Fragment>
             ))}
           </div>
         </div>

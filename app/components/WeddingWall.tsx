@@ -1,6 +1,6 @@
 "use client";
 
-import { wallPhotos } from "../site-content";
+import { coupleName, wallPhotos } from "../site-content";
 import Image from "next/image";
 import Link from "next/link";
 import { type ChangeEventHandler, type ReactNode, type Ref } from "react";
@@ -8,22 +8,30 @@ import ScrollReveal from "./ScrollReveal";
 
 export function WeddingWallNote({ shared }: { shared: boolean }) {
   return (
-    <ScrollReveal className="wall-feature">
-      <div className="wall-feature__image">
-        <Image src={wallPhotos[1].src} alt={wallPhotos[1].alt} fill sizes="(max-width: 720px) 100vw, 45vw" />
-      </div>
-      <div className="wall-feature__copy">
-        <h2 id="memories-heading">The Wedding Wall</h2>
-        <p>Share the moments you capture so we can see our wedding through your eyes.</p>
-        <Link className="wall-feature__button" href="/wedding-wall#add-to-wedding-wall">
-          {shared ? "Add photos or videos" : "Add photos"}
-        </Link>
-        <Link className="wall-feature__view" href="/wedding-wall">View the Wedding Wall</Link>
-        <p className="wall-feature__status">
+    <ScrollReveal className="wedding-wall__welcome">
+      <p className="section-kicker">MADE MORE SPECIAL BY YOU</p>
+      <div className="wedding-wall__note">
+        <p className="wedding-wall__note-kicker">A LITTLE NOTE FROM US</p>
+        <h2 id="memories-heading">Wedding <em>memories</em></h2>
+        <span className="wedding-wall__note-rule" aria-hidden="true">♡</span>
+        <p className="wedding-wall__note-copy">Dear guests, did you capture a lovely moment of {coupleName} at our wedding? Please add the photos and videos you took of us, so we can see the special moments through your eyes.</p>
+        <div className="wedding-wall__note-photos">
+          {wallPhotos.map((photo) => (
+            <figure className="wedding-wall__note-photo" key={photo.src}>
+              <div><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 28vw, 150px" /></div>
+            </figure>
+          ))}
+        </div>
+        <div className="wedding-wall__actions">
+          <Link className="wedding-wall__view" href="/wedding-wall">VIEW WEDDING WALL <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4l11 11M6 15h9V6" /></svg></Link>
+          <Link className="couple-memories__upload wedding-wall__add" href="/wedding-wall#add-to-wedding-wall"><span aria-hidden="true">＋</span>ADD PHOTOS OF THE COUPLE</Link>
+        </div>
+        <p className="wedding-wall__note-status">
           {shared
-            ? "Guests can view and download shared photos and videos."
-            : "Sharing isn’t ready yet. Photos are saved on this device for now."}
+            ? "Everyone can view and download what you share. Photos up to 15 MB; videos up to 50 MB."
+            : "Sharing isn't ready yet. For now, only photos can be saved on this device."}
         </p>
+        <p className="wedding-wall__signature">With love, {coupleName}</p>
       </div>
     </ScrollReveal>
   );
