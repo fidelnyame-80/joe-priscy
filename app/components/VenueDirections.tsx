@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { wedding } from "../site-content";
+import { venueDestination, wedding } from "../site-content";
 
 type Coordinates = { latitude: number; longitude: number };
 
@@ -48,7 +48,7 @@ export default function VenueDirections() {
     );
   };
 
-  const destination = `${wedding.venueName}, ${wedding.venueDescription}`;
+  const destination = venueDestination;
   const mapUrl = coordinates
     ? `https://maps.google.com/maps?output=embed&saddr=${coordinates.latitude},${coordinates.longitude}&daddr=${encodeURIComponent(destination)}`
     : `https://maps.google.com/maps?output=embed&q=${encodeURIComponent(destination)}`;

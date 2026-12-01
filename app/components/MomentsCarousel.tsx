@@ -2,7 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { coupleName, couplePhotos } from "../site-content";
+import { coupleName, storyPhotos } from "../site-content";
+
+const canLoop = storyPhotos.length > 1;
+const slides = canLoop ? [...storyPhotos, ...storyPhotos] : storyPhotos;
 
 export default function MomentsCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -10,16 +13,16 @@ export default function MomentsCarousel() {
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!track || !canLoop || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
     let previousTime = 0;
     let pauseUntil = 0;
     let interacting = false;
-    const slides = track.querySelectorAll<HTMLElement>(".moments-carousel__slide");
+    const slideElements = track.querySelectorAll<HTMLElement>(".moments-carousel__slide");
     const loopWidth = () => {
-      const first = slides[0];
-      const clone = slides[couplePhotos.length];
+      const first = slideElements[0];
+      const clone = slideElements[storyPhotos.length];
       return first && clone ? clone.offsetLeft - first.offsetLeft : track.scrollWidth / 2;
     };
     const pauseGlide = () => { pauseUntil = performance.now() + 1400; };
@@ -70,7 +73,7 @@ export default function MomentsCarousel() {
   }, []);
 
   const startDrag = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse") return;
+    if (!canLoop || event.pointerType !== "mouse") return;
     const track = event.currentTarget;
     dragRef.current = {
       pointerId: event.pointerId,
@@ -99,15 +102,15 @@ export default function MomentsCarousel() {
       <div
         ref={trackRef}
         className="moments-carousel__track"
-        aria-label={`A little look at ${coupleName}. Swipe or scroll to explore.`}
-        tabIndex={0}
+        aria-label={`Photos from ${coupleName}’s story`}
+        tabIndex={canLoop ? 0 : undefined}
         onPointerDown={startDrag}
         onPointerMove={continueDrag}
         onPointerUp={stopDrag}
         onPointerCancel={stopDrag}
       >
-        {[...couplePhotos, ...couplePhotos].map((photo, index) => {
-          const isClone = index >= couplePhotos.length;
+        {slides.map((photo, index) => {
+          const isClone = index >= storyPhotos.length;
           return (
             <figure
               className="moments-carousel__slide"
@@ -121,11 +124,9 @@ export default function MomentsCarousel() {
                 sizes="(max-width: 720px) 66vw, 480px"
                 loading="lazy"
                 quality={65}
+                style={{ objectPosition: photo.objectPosition }}
               />
-              <figcaption>
-                <span>{String((index % couplePhotos.length) + 1).padStart(2, "0")}</span>
-                {(index % couplePhotos.length) === 0 ? "A little look at us" : "Our kind of forever"}
-              </figcaption>
+              <figcaption>{photo.caption}</figcaption>
             </figure>
           );
         })}

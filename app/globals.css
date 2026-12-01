@@ -487,7 +487,6 @@ a { color: inherit; text-decoration: none; }
   font: italic clamp(20px, 5cqw, 33px)/1.2 var(--serif);
   text-align: left;
 }
-.moments-carousel__slide figcaption span { font: 600 10px/1 var(--sans); letter-spacing: .13em; }
 .moments__caption { margin: 4cqw 0 0; color: var(--rust); font: 400 clamp(26px, 6cqw, 42px)/1.3 var(--script); }
 .moments__caption span { color: var(--pink); font: .5em/1 var(--serif); }
 
@@ -515,7 +514,6 @@ a { color: inherit; text-decoration: none; }
   font: italic 500 clamp(21px, 5cqw, 32px)/1.3 var(--serif);
 }
 .photo-gallery__chapters { margin-top: 9cqw; text-align: left; }
-.photo-gallery__chapter + .photo-gallery__chapter { margin-top: 13cqw; }
 .photo-gallery__chapter-heading {
   display: flex;
   align-items: center;
@@ -523,7 +521,6 @@ a { color: inherit; text-decoration: none; }
   padding-bottom: 3cqw;
   border-bottom: 1px solid #d9c2b2;
 }
-.photo-gallery__chapter-number { color: #bb8870; font: italic 400 clamp(31px, 7cqw, 49px)/1 var(--serif); }
 .photo-gallery__chapter-heading p {
   margin: 0 0 1cqw;
   color: var(--rust);
@@ -559,71 +556,6 @@ a { color: inherit; text-decoration: none; }
 .photo-gallery__photo img { object-fit: cover; }
 .photo-gallery__item figcaption { padding: 2.5cqw .3cqw .5cqw; color: #6f4b43; font: 400 clamp(17px, 3.5cqw, 24px)/1.2 var(--script); text-align: center; }
 .photo-gallery__item figcaption span { margin-right: 4px; color: #ac8475; font: 600 clamp(8px, 1.5cqw, 10px)/1 var(--sans); letter-spacing: .1em; }
-.story-album {
-  margin-top: 8cqw;
-  padding: 5cqw 2.5cqw;
-  background: #d8c6b2;
-}
-.story-album__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
-  gap: 5cqw 2.5cqw;
-}
-.story-album__print {
-  position: relative;
-  margin: 0;
-  padding: 1.4cqw 1.4cqw 1.8cqw;
-  background: #fffdf7;
-  box-shadow: 0 5px 12px rgba(61, 29, 22, .16);
-  transform: rotate(-2deg);
-}
-.story-album__print:nth-child(even) { transform: rotate(2deg); }
-.story-album__print:nth-child(3n) { transform: rotate(-1deg); }
-.story-album__print:last-child:nth-child(3n + 1) { grid-column: 2; }
-.story-album__photo, .story-album__empty {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border: 0;
-  background: #e4d3c5;
-}
-.story-album__photo { padding: 0; cursor: zoom-in; }
-.story-album__photo:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
-.story-album__photo img { object-fit: cover; }
-.story-album__print figcaption {
-  padding-top: 1.5cqw;
-  color: var(--ink);
-  font: 700 clamp(12px, 2.8cqw, 20px)/1.1 var(--sans);
-  letter-spacing: .08em;
-  text-align: center;
-}
-.story-album__empty {
-  display: grid;
-  place-items: center;
-  border: 1px dashed #d4b6a6;
-  background: linear-gradient(145deg, #f3e7da, #e9d6c7);
-  color: #bb8d7c;
-}
-.story-album__empty span { font: 400 clamp(24px, 7cqw, 50px)/1 var(--serif); }
-.story-album__message { width: calc(100% + 3cqw); margin-inline: -1.5cqw; color: var(--ink); text-align: center; }
-.story-album__message-line {
-  margin: 0 0 1cqw;
-  font: 600 clamp(16px, 4.4cqw, 28px)/1.15 var(--display);
-}
-.story-album__message h4 {
-  margin: 0;
-  font: 600 clamp(18px, 5.4cqw, 34px)/1.15 var(--display);
-  letter-spacing: -.045em;
-}
-.story-album__message h4 span { display: block; }
-.story-album__signature {
-  margin: 1.5cqw 0 0;
-  color: var(--burgundy);
-  font: 400 clamp(18px, 4.4cqw, 28px)/1.1 var(--script);
-}
 .gallery-viewer {
   max-width: none;
   max-height: none;
@@ -1352,7 +1284,7 @@ a { color: inherit; text-decoration: none; }
  .rsvp-contacts ul { gap: 18px 24px; }
 }
 
-/* Wedding programme preview, immediately following Our Kind of Forever */
+/* Wedding programme preview */
 .service-preview{padding:clamp(72px,10vw,125px) 20px;text-align:center;background:radial-gradient(circle at 50% 20%,#fff2c4 0%,transparent 60%),#f8d8d5;color:#5c1733;border-top:1px solid #e4b3b4;border-bottom:1px solid #e4b3b4}
 .service-preview__inner{max-width:760px;margin:auto}.service-preview__ornament{display:block;font-size:28px;color:#b84466;margin:22px 0}
 .service-preview h2{font:400 clamp(48px,8vw,88px)/1.05 var(--display);letter-spacing:-.04em;margin:0 0 20px}

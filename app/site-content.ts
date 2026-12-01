@@ -9,14 +9,16 @@ export const wedding = {
   startsAt: "2026-12-19T10:00:00+00:00",
   endsAt: "2026-12-19T15:00:00+00:00",
   timeZone: "Africa/Accra",
-  venueName: "Sample Garden Venue",
-  venueDescription: "Accra, Ghana",
+  venueName: "",
+  venueDescription: "",
   rsvpContacts: [
     { name: "Henrietta Sarpong", phone: "0530826797" },
     { name: "Augustine Appiah", phone: "0543225703" },
   ],
   scripture: { quote: "He hath made everything beautiful in his time...", reference: "Ecclesiastes 3:11" },
 };
+
+export const venueDestination = [wedding.venueName, wedding.venueDescription].filter(Boolean).join(", ");
 
 const date = new Date(wedding.startsAt);
 function weddingDate(options: Intl.DateTimeFormatOptions) {
@@ -32,7 +34,7 @@ export const dateStamp = {
 
 export const photos = {
   hero: "/joe-priscy-images/photo_3_2026-11-29_04-46-45.jpg",
-  venue: "/sample/venue.webp",
+  venue: "",
   rsvp: "/joe-priscy-images/IMG_5445.JPG",
   closing: "/joe-priscy-images/photo_5_2026-11-29_04-46-45.jpg",
 };
@@ -58,16 +60,8 @@ export const wallPhotos = [
   { ...couplePhotos[1], caption: "To new beginnings" },
 ];
 
-export const storyPhotos: { src: string; alt: string; year: string; objectPosition?: string }[] = [
-  { year: "A favourite", src: couplePhotos[1].src, alt: couplePhotos[1].alt },
-  { year: "Together", src: couplePhotos[2].src, alt: couplePhotos[2].alt },
-  { year: "A little joy", src: couplePhotos[3].src, alt: couplePhotos[3].alt },
-  { year: "Just us", src: couplePhotos[4].src, alt: couplePhotos[4].alt },
-  { year: "Our story", src: couplePhotos[5].src, alt: couplePhotos[5].alt },
-  { year: "Always", src: couplePhotos[6].src, alt: couplePhotos[6].alt },
-  { year: "Side by side", src: couplePhotos[7].src, alt: couplePhotos[7].alt },
-  { year: "With love", src: couplePhotos[9].src, alt: couplePhotos[9].alt },
-];
+// Add the couple's older photos in story order, with a caption for each moment.
+export const storyPhotos: { src: string; alt: string; caption: string; objectPosition?: string }[] = [];
 
 export const colours = {
   title: "Burgundy, Butter & Navy",
@@ -106,33 +100,36 @@ export const gifts: {
   },
 ];
 
-export const programme = {
-  photo: photos.hero,
-  officiants: ["Wedding officiant"],
-  bestMan: "Best man",
-  maidOfHonour: "Maid of honour",
-  groomsmen: ["Groomsman"],
-  bridesmaids: ["Bridesmaid"],
-  giftTable: "Gift table attendant",
-  protocol: "Guest coordinator",
-  ceremony: [
-    { title: "Arrival of guests" },
-    { title: "Procession" },
-    { title: "Welcome and opening prayer" },
-    { title: "Exchange of vows and rings" },
-    {
-      title: "Hymn",
-      hymn: {
-        title: "Showers of Blessing",
-        verses: [["There shall be showers of blessing;", "This is the promise of love;", "There shall be seasons refreshing,", "Sent from the Savior above."]],
-        refrain: ["Showers of blessing,", "Showers of blessing we need;", "Mercy drops round us are falling,", "But for the showers we plead."],
-      },
-    },
-    { title: "Signing of the register" },
-    { title: "Closing blessing" },
-  ],
-  photography: ["Both families", "Wedding party", "Friends and guests"],
+type CeremonyItem = {
+  title: string;
+  hymn?: { title: string; verses: string[][]; refrain: string[] };
 };
+
+export const programme: {
+  photo: string;
+  officiants: string[];
+  bestMan: string;
+  maidOfHonour: string;
+  groomsmen: string[];
+  bridesmaids: string[];
+  giftTable: string;
+  protocol: string;
+  ceremony: CeremonyItem[];
+  photography: string[];
+} = {
+  photo: photos.hero,
+  officiants: [],
+  bestMan: "",
+  maidOfHonour: "",
+  groomsmen: [],
+  bridesmaids: [],
+  giftTable: "",
+  protocol: "",
+  ceremony: [],
+  photography: [],
+};
+
+export const hasProgramme = programme.ceremony.length > 0;
 
 export const questions = [
   "Who said 'I love you' first?",
