@@ -58,25 +58,53 @@ export const wallPhotos = [
   { ...couplePhotos[1], caption: "To new beginnings" },
 ];
 
-export const storyPhotos: { src: string; alt: string; year: string; objectPosition?: string }[] = [
-  { year: "A favourite", src: couplePhotos[1].src, alt: couplePhotos[1].alt },
-  { year: "Together", src: couplePhotos[2].src, alt: couplePhotos[2].alt },
-  { year: "A little joy", src: couplePhotos[3].src, alt: couplePhotos[3].alt },
-  { year: "Just us", src: couplePhotos[4].src, alt: couplePhotos[4].alt },
-  { year: "Our story", src: couplePhotos[5].src, alt: couplePhotos[5].alt },
-  { year: "Always", src: couplePhotos[6].src, alt: couplePhotos[6].alt },
-  { year: "Side by side", src: couplePhotos[7].src, alt: couplePhotos[7].alt },
-  { year: "With love", src: couplePhotos[9].src, alt: couplePhotos[9].alt },
+export const storyPhotos = [
+  { src: "/joe-priscy-images/history/early-selfie.webp", alt: "Joseph and Priscilla in colourful prints", objectPosition: "50% 25%" },
+  { src: "/joe-priscy-images/history/on-campus.webp", alt: "Joseph and Priscilla beside classroom desks", objectPosition: "50% 31%" },
+  { src: "/joe-priscy-images/history/auditorium.webp", alt: "Joseph and Priscilla taking a selfie in an auditorium", objectPosition: "50% 58%" },
+  { src: "/joe-priscy-images/history/out-together.webp", alt: "Joseph and Priscilla smiling together in the sunshine", objectPosition: "46% 25%" },
+  { src: "/joe-priscy-images/history/by-the-sea.webp", alt: "Joseph and Priscilla posing in sunglasses at the beach", objectPosition: "45% 34%" },
+  { src: "/joe-priscy-images/history/matching-jerseys.webp", alt: "Joseph and Priscilla posing in matching jerseys", objectPosition: "50% 34%" },
+  { src: "/joe-priscy-images/history/saturday-selfie.webp", alt: "Joseph and Priscilla taking a Saturday selfie", objectPosition: "50% 41%" },
+  { src: "/joe-priscy-images/history/hard-hats.webp", alt: "Joseph and Priscilla wearing high-visibility vests and holding hard hats", objectPosition: "44% 28%" },
+  { src: "/joe-priscy-images/history/workwear.webp", alt: "Joseph and Priscilla standing together in blue workwear", objectPosition: "50% 46%" },
+  { src: "/joe-priscy-images/history/dressed-up.webp", alt: "Joseph and Priscilla dressed up and smiling together", objectPosition: "50% 8%" },
 ];
-export const storyTitle = { firstLine: "Our Years of", secondLine: "Friendship & Love" };
+
+export const storyMilestones = [
+  {
+    label: "2021",
+    photos: storyPhotos.slice(0, 2),
+    title: "A classroom selfie",
+    description: "One of our earliest photos together was a selfie in class.",
+  },
+  {
+    label: "2022",
+    photos: storyPhotos.slice(2, 7),
+    title: "Lectures, late nights & first dates",
+    description: "We took selfies after class, went to lectures together, and burned the midnight oil for our exams. Our first date was at KFC, and our first official date night was at Eusbert Hotel.",
+  },
+  {
+    label: "2023",
+    photos: storyPhotos.slice(7, 9),
+    title: "On the same team",
+    description: "We took our first photo together that year and there was even more love in the air. We were in the same project group when it was time to defend our work.",
+  },
+  {
+    label: "Graduation",
+    photos: storyPhotos.slice(9),
+    title: "We made it",
+    description: "After all those lectures and late nights, we got to celebrate graduation.",
+  },
+];
 
 export const colours = {
   title: "Burgundy, Butter & Navy",
   description: "Our wedding colours are burgundy, butter yellow and navy blue.",
   swatches: [
-    { name: "Burgundy", hex: "#800026" },
-    { name: "Butter Yellow", hex: "#f2d879" },
-    { name: "Navy Blue", hex: "#18304f" },
+    { name: "Burgundy", hex: "#800026", text: "#fffaf0" },
+    { name: "Butter Yellow", hex: "#f2d879", text: "#18304f" },
+    { name: "Navy Blue", hex: "#18304f", text: "#fffaf0" },
   ],
 };
 
