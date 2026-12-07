@@ -8,7 +8,7 @@ const menuItems = [
   { href: "#our-day", label: "Our day", icon: "calendar" },
   { href: "/order-of-service", label: "Order of service", icon: "programme" },
   { href: "#rsvp", label: "Show us some love", icon: "gift" },
-  { href: "#moments", label: "Our story", icon: "heart" },
+  { href: "#history", label: "Our story", icon: "heart" },
   { href: "#gallery", label: "Photo gallery", icon: "gallery" },
   { href: "#venue", label: "Venue", icon: "pin" },
   { href: "#memories", label: "Wedding memories", icon: "camera" },

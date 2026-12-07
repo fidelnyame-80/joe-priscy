@@ -2,26 +2,68 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { coupleName, couplePhotos } from "../site-content";
+import { coupleName, couplePhotos, storyMilestones, storyPhotos } from "../site-content";
+
+type Photo = { src: string; alt: string };
+type Selection = { photos: Photo[]; index: number };
 
 export default function PhotoGallery() {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const selectedPhoto = selectedIndex === null ? null : couplePhotos[selectedIndex];
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (selectedIndex !== null && dialog && !dialog.open) dialog.showModal();
-  }, [selectedIndex]);
+    if (selection && dialog && !dialog.open) dialog.showModal();
+  }, [selection]);
 
   const move = (direction: number) => {
-    setSelectedIndex((current) => current === null
-      ? null
-      : (current + direction + couplePhotos.length) % couplePhotos.length);
+    setSelection((current) => current && {
+      ...current,
+      index: (current.index + direction + current.photos.length) % current.photos.length,
+    });
   };
 
   return (
     <div className="photo-gallery__chapters">
+      <section className="photo-gallery__chapter" id="history" aria-labelledby="history-heading">
+        <div className="photo-gallery__chapter-heading">
+          <div>
+            <p>THE STORY THAT BROUGHT US HERE</p>
+            <h3 id="history-heading">From classmates <em>to forever</em></h3>
+          </div>
+        </div>
+        <ol className="story-milestones">
+          {storyMilestones.map(({ label, title, description, photos }) => (
+            <li key={label}>
+              <div className="story-milestones__copy">
+                <span>{label}</span>
+                <h4>{title}</h4>
+                <p>{description}</p>
+              </div>
+              <div className="story-album__grid">
+                {photos.map((photo) => (
+                  <button
+                    key={photo.src}
+                    className="story-album__photo"
+                    type="button"
+                    aria-label={`View photo: ${photo.alt}`}
+                    onClick={() => setSelection({ photos: storyPhotos, index: storyPhotos.indexOf(photo) })}
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 720px) 44vw, 240px"
+                      style={{ objectPosition: photo.objectPosition }}
+                    />
+                  </button>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="photo-gallery__chapter" aria-labelledby="pre-wedding-heading">
         <div className="photo-gallery__chapter-heading">
           <div>
@@ -36,7 +78,7 @@ export default function PhotoGallery() {
                 className="photo-gallery__photo"
                 type="button"
                 aria-label={`View pre-wedding photo ${index + 1}: ${photo.alt}`}
-                onClick={() => setSelectedIndex(index)}
+                onClick={() => setSelection({ photos: couplePhotos, index })}
               >
                 <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 42vw, 270px" unoptimized />
               </button>
@@ -50,22 +92,22 @@ export default function PhotoGallery() {
         className="gallery-viewer"
         ref={dialogRef}
         aria-label="Photo viewer"
-        onClose={() => setSelectedIndex(null)}
+        onClose={() => setSelection(null)}
         onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft") move(-1);
           if (event.key === "ArrowRight") move(1);
         }}
       >
-        {selectedPhoto && selectedIndex !== null && (
+        {selection && (
           <div className="gallery-viewer__content">
             <button className="gallery-viewer__close" type="button" aria-label="Close photo viewer" onClick={() => dialogRef.current?.close()}>×</button>
             <div className="gallery-viewer__image">
-              <Image src={selectedPhoto.src} alt={selectedPhoto.alt} fill sizes="(max-width: 720px) 90vw, 650px" unoptimized />
+              <Image src={selection.photos[selection.index].src} alt={selection.photos[selection.index].alt} fill sizes="(max-width: 720px) 90vw, 650px" unoptimized />
             </div>
             <div className="gallery-viewer__controls">
               <button type="button" onClick={() => move(-1)} aria-label="Previous photo">←</button>
-              <span>{selectedIndex + 1} / {couplePhotos.length}</span>
+              <span>{selection.index + 1} / {selection.photos.length}</span>
               <button type="button" onClick={() => move(1)} aria-label="Next photo">→</button>
             </div>
           </div>

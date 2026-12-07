@@ -155,7 +155,7 @@ export default function Home() {
                 : "We’ll share photos from our journey together here soon."}</p>
             </ScrollReveal>
             {storyPhotos.length > 0 && <ScrollReveal><MomentsCarousel /></ScrollReveal>}
-            <ScrollReveal delay={0.12}><p className="moments__caption">the best is yet to come <span aria-hidden="true">♥</span></p></ScrollReveal>
+            <ScrollReveal delay={0.12}><a className="moments__story-link" href="#history">Read our story <span aria-hidden="true">↓</span></a></ScrollReveal>
           </div>
         </section>
 
@@ -163,7 +163,7 @@ export default function Home() {
           <ScrollReveal className="photo-gallery__intro">
             <p className="section-kicker">THE PHOTO GALLERY</p>
             <h2 id="gallery-heading">Little pieces of <em>forever</em></h2>
-            <p>Our favourite moments, gathered in one place.</p>
+            <p>From our school days to the days before the wedding.</p>
           </ScrollReveal>
           <ScrollReveal><PhotoGallery /></ScrollReveal>
         </section>
@@ -174,7 +174,7 @@ export default function Home() {
             <h2 id="colour-heading">{colours.title}</h2>
             <p>{colours.description}</p>
             <div className="colour-story__palette" aria-label="Wedding colours">
-              {colours.swatches.map(({ name, hex }) => <span key={name} style={{ background: hex }}>{name}</span>)}
+              {colours.swatches.map(({ name, hex, text }) => <span key={name} style={{ background: hex, color: text }}>{name}</span>)}
             </div>
           </ScrollReveal>
         </section>
