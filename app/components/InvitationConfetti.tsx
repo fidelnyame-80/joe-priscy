@@ -8,7 +8,7 @@ const pieces = Array.from({ length: 64 }, (_, i) => ({
   duration: `${5 + (i % 7) * 0.55}s`,
   drift: `${(i % 2 ? 1 : -1) * (15 + (i * 13) % 70)}px`,
   rotation: `${(i * 43) % 360}deg`,
-  color: ["var(--burgundy)", "var(--sunshine)", "var(--ink)"][i % 3],
+  color: ["#ef4286", "#eebd4c", "#9b204b", "#f48b39", "#d65381", "#c94e09"][i % 6],
 }));
 
 export default function InvitationConfetti() {

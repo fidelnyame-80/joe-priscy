@@ -6,7 +6,7 @@ import { gsap } from "gsap";
 const menuItems = [
   { href: "#top", label: "Home", icon: "home" },
   { href: "#our-day", label: "Our day", icon: "calendar" },
-  { href: "#history", label: "Our story", icon: "heart" },
+  { href: "#moments", label: "Our story", icon: "heart" },
   { href: "/order-of-service", label: "Order of service", icon: "programme" },
   { href: "#gallery", label: "Photo gallery", icon: "gallery" },
   { href: "#venue", label: "Venue", icon: "pin" },

@@ -101,7 +101,7 @@ export default function Home() {
             <p>A few little moments, one big love. We can&apos;t wait to make more memories with you.</p>
           </ScrollReveal>
           <ScrollReveal><MomentsCarousel /></ScrollReveal>
-          <ScrollReveal delay={0.12}><a className="moments__story-link" href="#history">Read our story <span aria-hidden="true">↓</span></a></ScrollReveal>
+          <ScrollReveal delay={0.12}><p className="moments__caption">the best is yet to come <span aria-hidden="true">♥</span></p></ScrollReveal>
         </section>
 
         <section className="service-preview" id="order-of-service" aria-labelledby="service-preview-heading">
@@ -134,7 +134,7 @@ export default function Home() {
           <ScrollReveal className="photo-gallery__intro">
             <p className="section-kicker">THE PHOTO GALLERY</p>
             <h2 id="gallery-heading">Little pieces of <em>forever</em></h2>
-            <p>From our school days to the days before the wedding.</p>
+            <p>Our favourite moments, gathered in one place.</p>
           </ScrollReveal>
           <ScrollReveal><PhotoGallery /></ScrollReveal>
         </section>
@@ -145,7 +145,7 @@ export default function Home() {
             <h2 id="colour-heading">{colours.title}</h2>
             <p>{colours.description}</p>
             <div className="colour-story__palette" aria-label="Wedding colours">
-              {colours.swatches.map(({ name, hex, text }) => <span key={name} style={{ background: hex, color: text }}>{name}</span>)}
+              {colours.swatches.map(({ name, hex }) => <span key={name} style={{ background: hex }}>{name}</span>)}
             </div>
           </ScrollReveal>
         </section>
