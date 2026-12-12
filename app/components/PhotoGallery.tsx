@@ -40,25 +40,27 @@ export default function PhotoGallery() {
                 <h4>{title}</h4>
                 <p>{description}</p>
               </div>
-              <div className="story-album__grid">
+              {photos.length > 0 && <div className="story-album__grid">
                 {photos.map((photo) => (
-                  <button
-                    key={photo.src}
-                    className="story-album__photo"
-                    type="button"
-                    aria-label={`View photo: ${photo.alt}`}
-                    onClick={() => setSelection({ photos: storyPhotos, index: storyPhotos.indexOf(photo) })}
-                  >
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 720px) 44vw, 240px"
-                      style={{ objectPosition: photo.objectPosition }}
-                    />
-                  </button>
+                  <figure key={photo.src} className="story-print">
+                    <button
+                      className="story-album__photo"
+                      type="button"
+                      aria-label={`View photo: ${photo.alt}`}
+                      onClick={() => setSelection({ photos: storyPhotos, index: storyPhotos.indexOf(photo) })}
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(max-width: 720px) 44vw, 240px"
+                        style={{ objectPosition: photo.objectPosition }}
+                      />
+                    </button>
+                    <figcaption>{photo.caption}</figcaption>
+                  </figure>
                 ))}
-              </div>
+              </div>}
             </li>
           ))}
         </ol>
