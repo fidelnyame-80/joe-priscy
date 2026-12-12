@@ -9,8 +9,8 @@ export const wedding = {
   startsAt: "2026-12-19T13:00:00+00:00",
   endsAt: "2026-12-19T15:00:00+00:00",
   timeZone: "Africa/Accra",
-  venueName: "",
-  venueDescription: "",
+  venueName: "The Mega Church",
+  venueDescription: "Opposite Nayas Studios, Off Bohyen–Ampabame Road, Kumasi",
   rsvpContacts: [
     { name: "Henrietta Sarpong", phone: "0530826797" },
     { name: "Augustine Appiah", phone: "0543225703" },
