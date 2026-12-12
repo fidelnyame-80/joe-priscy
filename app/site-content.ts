@@ -70,7 +70,7 @@ const memories = {
   eusbert: { src: "/joe-priscy-images/history/eusbert.webp", alt: "Joseph and Priscilla — Eusbert Hotel", caption: "Eusbert Hotel", objectPosition: "50% 40%" },
   love: { src: "/joe-priscy-images/history/love.webp", alt: "Joseph and Priscilla — Love in the air", caption: "Love in the air", objectPosition: "50% 20%" },
   vests: { src: "/joe-priscy-images/history/hard-hats.webp", alt: "Joseph and Priscilla wearing high-visibility vests and holding hard hats", caption: "NSS · Safety vests", objectPosition: "44% 28%" },
-  coveralls: { src: "/joe-priscy-images/history/workwear.webp", alt: "Joseph and Priscilla standing together in blue workwear", caption: "NSS · In our coveralls", objectPosition: "50% 46%" },
+  coveralls: { src: "/joe-priscy-images/history/workwear.webp", alt: "Joseph and Priscilla standing together in blue workwear", caption: "2024 · NSS period", objectPosition: "50% 46%" },
   campus: { src: "/joe-priscy-images/history/on-campus.webp", alt: "Joseph and Priscilla beside classroom desks", caption: "On campus", objectPosition: "50% 31%" },
   auditorium: { src: "/joe-priscy-images/history/auditorium.webp", alt: "Joseph and Priscilla taking a selfie in an auditorium", caption: "Side by side", objectPosition: "50% 58%" },
   sunshine: { src: "/joe-priscy-images/history/out-together.webp", alt: "Joseph and Priscilla smiling together in the sunshine", caption: "Out in the sunshine", objectPosition: "46% 25%" },
@@ -123,7 +123,7 @@ export const storyMilestones = [
     photos: [],
   },
   {
-    label: "After graduation",
+    label: "2024 · After graduation",
     title: "National service",
     description: "Doing our national service together at the same company was so fun.",
     photos: [memories.vests, memories.coveralls],
