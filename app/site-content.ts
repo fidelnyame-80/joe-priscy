@@ -6,7 +6,7 @@ export const storageKey = "wedding-starter"; // Pick a unique value for each wed
 
 export const wedding = {
   // Use ISO timestamps with an explicit UTC offset.
-  startsAt: "2026-12-19T10:00:00+00:00",
+  startsAt: "2026-12-19T13:00:00+00:00",
   endsAt: "2026-12-19T15:00:00+00:00",
   timeZone: "Africa/Accra",
   venueName: "",
@@ -71,11 +71,15 @@ const memories = {
   love: { src: "/joe-priscy-images/history/love.webp", alt: "Joseph and Priscilla — Love in the air", caption: "Love in the air", objectPosition: "50% 20%" },
   vests: { src: "/joe-priscy-images/history/hard-hats.webp", alt: "Joseph and Priscilla wearing high-visibility vests and holding hard hats", caption: "NSS · Safety vests", objectPosition: "44% 28%" },
   coveralls: { src: "/joe-priscy-images/history/workwear.webp", alt: "Joseph and Priscilla standing together in blue workwear", caption: "2024 · NSS period", objectPosition: "50% 46%" },
+  graduation: { src: "/joe-priscy-images/history/university-graduation.jpg", alt: "Joseph and Priscilla holding hands in their graduation gowns and gold stoles", caption: "Our university graduation", objectPosition: "50% 70%" },
+  defence: { src: "/joe-priscy-images/history/project-defence-2023.jpg", alt: "Joseph and Priscilla holding hands in black and white on their project defence day", caption: "Project defense in 2023, we were in the same project group", objectPosition: "50% 25%" },
+  foundation: { src: "/joe-priscy-images/history/foundation-school-2024.jpg", alt: "Joseph in his graduation gown and gold stole beside Priscilla", caption: "2024, she came for my graduation at Christ Embassy Foundation School.", objectPosition: "50% 15%" },
+  church: { src: "/joe-priscy-images/history/dressed-up.webp", alt: "Joseph and Priscilla dressed for church during national service", caption: "Going to church together during national service", objectPosition: "50% 0%" },
   campus: { src: "/joe-priscy-images/history/on-campus.webp", alt: "Joseph and Priscilla beside classroom desks", caption: "On campus", objectPosition: "50% 31%" },
   auditorium: { src: "/joe-priscy-images/history/auditorium.webp", alt: "Joseph and Priscilla taking a selfie in an auditorium", caption: "Side by side", objectPosition: "50% 58%" },
   sunshine: { src: "/joe-priscy-images/history/out-together.webp", alt: "Joseph and Priscilla smiling together in the sunshine", caption: "Out in the sunshine", objectPosition: "46% 25%" },
   sea: { src: "/joe-priscy-images/history/by-the-sea.webp", alt: "Joseph and Priscilla posing in sunglasses at the beach", caption: "By the sea", objectPosition: "45% 34%" },
-  jerseys: { src: "/joe-priscy-images/history/matching-jerseys.webp", alt: "Joseph and Priscilla posing in matching jerseys", caption: "Matching jerseys", objectPosition: "50% 34%" },
+  jerseys: { src: "/joe-priscy-images/history/matching-jerseys.webp", alt: "Joseph and Priscilla posing in matching jerseys", caption: "Valentine’s Day 2026", objectPosition: "50% 34%" },
   saturday: { src: "/joe-priscy-images/history/saturday-selfie.webp", alt: "Joseph and Priscilla taking a Saturday selfie", caption: "A Saturday selfie", objectPosition: "50% 41%" },
 };
 
@@ -113,34 +117,45 @@ export const storyMilestones = [
   {
     label: "Final year · 2023",
     title: "Our project defence",
-    description: "We were in the same project group, so we got to defend our final-year project together.",
-    photos: [],
+    description: "",
+    photos: [memories.defence],
   },
   {
     label: "Graduation",
     title: "We made it",
     description: "Those late nights studying for exams finally paid off. We graduated!",
-    photos: [],
+    photos: [memories.graduation],
   },
   {
     label: "2024 · After graduation",
     title: "National service",
     description: "Doing our national service together at the same company was so fun.",
-    photos: [memories.vests, memories.coveralls],
+    photos: [memories.vests, memories.coveralls, memories.church],
+  },
+  {
+    label: "2024",
+    title: "Christ Embassy Foundation School",
+    description: "",
+    photos: [memories.foundation],
+  },
+  {
+    label: "14 February 2026",
+    title: "Valentine’s Day",
+    description: "",
+    photos: [memories.jerseys],
   },
   {
     label: "Through the years",
     title: "The days in between",
-    description: "A day by the sea, matching jerseys and a few of our favourite selfies.",
-    photos: [memories.campus, memories.auditorium, memories.sunshine, memories.sea, memories.jerseys, memories.saturday],
+    description: "A day by the sea and a few of our favourite selfies.",
+    photos: [memories.campus, memories.auditorium, memories.sunshine, memories.sea, memories.saturday],
   },
 ];
 
 export const storyPhotos = storyMilestones.flatMap(({ photos }) => photos);
 
 export const colours = {
-  title: "Burgundy, Butter & Navy",
-  description: "Our wedding colours are burgundy, butter yellow and navy blue.",
+  title: "Burgundy, Butter Yellow & Navy Blue",
   swatches: [
     { name: "Burgundy", hex: "#800026", text: "#fffaf0" },
     { name: "Butter Yellow", hex: "#f2d879", text: "#18304f" },
@@ -175,33 +190,56 @@ export const gifts: {
   },
 ];
 
-type CeremonyItem = {
-  title: string;
-  hymn?: { title: string; verses: string[][]; refrain: string[] };
-};
-
-export const programme: {
-  photo: string;
-  officiants: string[];
-  bestMan: string;
-  maidOfHonour: string;
-  groomsmen: string[];
-  bridesmaids: string[];
-  giftTable: string;
-  protocol: string;
-  ceremony: CeremonyItem[];
-  photography: string[];
-} = {
+export const programme = {
   photo: photos.hero,
-  officiants: [],
-  bestMan: "",
-  maidOfHonour: "",
-  groomsmen: [],
-  bridesmaids: [],
-  giftTable: "",
-  protocol: "",
-  ceremony: [],
-  photography: [],
+  officiants: [
+    "Reverend Kwaku Osei Bonsu",
+    "Reverend MAS Lasidzi",
+    "Pastor Eric Goodman Lartey",
+    "Pastor Bernard Adjei Ayetey",
+  ],
+  mc: "Pastor Emmanuel Shammah",
+  ceremony: [
+    "Arrival of Guests",
+    "Opening Prayer",
+    "Processional Song",
+    "Call to Worship",
+    "1st Offering",
+    "Exchange of Vows/Rings",
+    "Removal of Veil & Holy Communion",
+    "1st Bible Reading",
+    "2nd Bible Reading",
+    "Solo Ministration",
+    "Sermon",
+    "2nd Offering",
+    "Signing of Marriage Certificate",
+    "Presentation of Marriage Certificate",
+    "The Charge & Blessings",
+    "Hymn — Showers of Blessings",
+    "Vote of Thanks",
+    "Closing Prayer & Benediction",
+    "Recessional Song",
+  ],
+  photography: [
+    "Officiating Ministers",
+    "Groom’s Parents",
+    "Groom’s Family",
+    "Bride’s Parents",
+    "Bride’s Family",
+    "Both Parents",
+    "Both Families",
+    "Bridal Team",
+    "Church Members (Mega Church, Jesus Is the Master Church, Well of Salvation)",
+    "Staff from TFC",
+    "Staff from Mantrac",
+    "Mechanical Engineering Class",
+    "Friends from UENR (University of Energy and Natural Resources)",
+    "Old Students of Happy Home",
+    "Old Students of Peters Academy",
+    "Old Students of Ghana National College",
+    "Old Students of Afua Kobi SHS",
+    "All Friends and Well-Wishers",
+  ],
 };
 
 export const hasProgramme = programme.ceremony.length > 0;

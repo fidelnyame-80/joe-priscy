@@ -122,29 +122,6 @@ export default function Home() {
           </ScrollReveal>
         </section>
 
-        <section className="info-band rsvp-band" id="rsvp" aria-labelledby="rsvp-heading">
-          <div className="portrait-frame portrait-frame--rsvp">
-            <PhotoSlot src={photos.rsvp} label={`Portrait of ${coupleName}`} className="portrait portrait--rsvp" />
-          </div>
-          <ScrollReveal><Reveal className="info-band__copy rsvp-band__copy">
-            <p className="section-kicker">WITH LOVE & GRATITUDE</p>
-            <h2 id="rsvp-heading">SHOW US SOME LOVE</h2>
-            <p className="section-intro">Your presence means the world to us.</p>
-            <GiftDetails />
-            {wedding.rsvpContacts.length > 0 && <div className="rsvp-contacts">
-              <p>RSVP OR WEDDING-DAY QUESTIONS</p>
-              <ul>
-                {wedding.rsvpContacts.map(({ name, phone }) => (
-                  <li key={phone}>
-                    <span>{name}</span>
-                    <a href={`tel:${phone}`}>{phone}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>}
-          </Reveal></ScrollReveal>
-        </section>
-
         <section className="moments" id="moments" aria-labelledby="moments-heading">
           <div>
             <ScrollReveal className="moments__intro">
@@ -168,11 +145,33 @@ export default function Home() {
           <ScrollReveal><PhotoGallery /></ScrollReveal>
         </section>
 
+        <section className="info-band rsvp-band" id="rsvp" aria-labelledby="rsvp-heading">
+          <div className="portrait-frame portrait-frame--rsvp">
+            <PhotoSlot src={photos.rsvp} label={`Portrait of ${coupleName}`} className="portrait portrait--rsvp" />
+          </div>
+          <ScrollReveal><Reveal className="info-band__copy rsvp-band__copy">
+            <p className="section-kicker">WITH LOVE & GRATITUDE</p>
+            <h2 id="rsvp-heading">SHOW US SOME LOVE</h2>
+            <p className="section-intro">Your presence means the world to us.</p>
+            <GiftDetails />
+            {wedding.rsvpContacts.length > 0 && <div className="rsvp-contacts">
+              <p>RSVP OR WEDDING-DAY QUESTIONS</p>
+              <ul>
+                {wedding.rsvpContacts.map(({ name, phone }) => (
+                  <li key={phone}>
+                    <span>{name}</span>
+                    <a href={`tel:${phone}`}>{phone}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>}
+          </Reveal></ScrollReveal>
+        </section>
+
         <section className="colour-story" aria-labelledby="colour-heading">
           <ScrollReveal>
-            <p className="section-kicker">A LITTLE INSPIRATION</p>
+            <p className="section-kicker">OUR WEDDING COLOURS</p>
             <h2 id="colour-heading">{colours.title}</h2>
-            <p>{colours.description}</p>
             <div className="colour-story__palette" aria-label="Wedding colours">
               {colours.swatches.map(({ name, hex, text }) => <span key={name} style={{ background: hex, color: text }}>{name}</span>)}
             </div>

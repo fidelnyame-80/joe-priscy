@@ -38,7 +38,7 @@ export default function PhotoGallery() {
               <div className="story-milestones__copy">
                 <span>{label}</span>
                 <h4>{title}</h4>
-                <p>{description}</p>
+                {description && <p>{description}</p>}
               </div>
               {photos.length > 0 && <div className="story-album__grid">
                 {photos.map((photo) => (
