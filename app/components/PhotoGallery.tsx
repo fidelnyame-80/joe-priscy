@@ -1,9 +1,8 @@
 "use client";
 
-import { coupleName, storyTitle } from "../site-content";
 import Image from "next/image";
-import { Fragment, useEffect, useRef, useState } from "react";
-import { couplePhotos, storyPhotos } from "../site-content";
+import { useEffect, useRef, useState } from "react";
+import { coupleName, couplePhotos, storyMilestones, storyPhotos } from "../site-content";
 
 type Photo = { src: string; alt: string };
 type Selection = { photos: Photo[]; index: number };
@@ -24,14 +23,49 @@ export default function PhotoGallery() {
     });
   };
 
-  // Keep the central message in the same position while photos are being added.
-  const slots = Array.from({ length: Math.max(8, storyPhotos.length) }, (_, index) => storyPhotos[index]);
-
   return (
     <div className="photo-gallery__chapters">
+      <section className="photo-gallery__chapter" id="history" aria-labelledby="history-heading">
+        <div className="photo-gallery__chapter-heading">
+          <div>
+            <p>THE STORY THAT BROUGHT US HERE</p>
+            <h3 id="history-heading">From classmates <em>to forever</em></h3>
+          </div>
+        </div>
+        <ol className="story-milestones">
+          {storyMilestones.map(({ label, title, description, photos }) => (
+            <li key={label}>
+              <div className="story-milestones__copy">
+                <span>{label}</span>
+                <h4>{title}</h4>
+                <p>{description}</p>
+              </div>
+              <div className="story-album__grid">
+                {photos.map((photo) => (
+                  <button
+                    key={photo.src}
+                    className="story-album__photo"
+                    type="button"
+                    aria-label={`View photo: ${photo.alt}`}
+                    onClick={() => setSelection({ photos: storyPhotos, index: storyPhotos.indexOf(photo) })}
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 720px) 44vw, 240px"
+                      style={{ objectPosition: photo.objectPosition }}
+                    />
+                  </button>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="photo-gallery__chapter" aria-labelledby="pre-wedding-heading">
         <div className="photo-gallery__chapter-heading">
-          <span className="photo-gallery__chapter-number" aria-hidden="true">01</span>
           <div>
             <p>THE DAYS BEFORE FOREVER</p>
             <h3 id="pre-wedding-heading">Pre-wedding <em>Photoshoot</em></h3>
@@ -51,55 +85,6 @@ export default function PhotoGallery() {
               <figcaption><span>{String(index + 1).padStart(2, "0")}</span> {coupleName}</figcaption>
             </figure>
           ))}
-        </div>
-      </section>
-
-      <section className="photo-gallery__chapter" id="history" aria-labelledby="history-heading">
-        <div className="photo-gallery__chapter-heading">
-          <span className="photo-gallery__chapter-number" aria-hidden="true">02</span>
-          <div>
-            <p>THE STORY THAT BROUGHT US HERE</p>
-            <h3 id="history-heading">Our <em>History</em></h3>
-          </div>
-        </div>
-        <div className="story-album">
-          <div className="story-album__grid">
-            {slots.map((photo, index) => (
-              <Fragment key={photo ? `${photo.year}-${photo.src}` : `empty-${index}`}>
-                {index === 4 && (
-                  <div className="story-album__message">
-                    <h4><span className="story-album__message-line">{storyTitle.firstLine}</span>{" "}<span>{storyTitle.secondLine}</span></h4>
-                    <p className="story-album__signature">{coupleName}</p>
-                  </div>
-                )}
-                {photo ? (
-                  <figure className="story-album__print">
-                    <button
-                      className="story-album__photo"
-                      type="button"
-                      aria-label={`View ${photo.year} photo: ${photo.alt}`}
-                      onClick={() => setSelection({ photos: storyPhotos, index })}
-                    >
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes="(max-width: 720px) 28vw, 190px"
-                        style={{ objectPosition: photo.objectPosition ?? "center" }}
-                        unoptimized
-                      />
-                    </button>
-                    <figcaption>{photo.year}</figcaption>
-                  </figure>
-                ) : (
-                  <figure className="story-album__print story-album__print--empty" aria-hidden="true">
-                    <div className="story-album__empty"><span>♡</span></div>
-                    <figcaption>&nbsp;</figcaption>
-                  </figure>
-                )}
-              </Fragment>
-            ))}
-          </div>
         </div>
       </section>
 

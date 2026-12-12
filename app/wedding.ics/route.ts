@@ -1,4 +1,4 @@
-import { coupleName, storageKey, wedding } from "../site-content";
+import { coupleName, storageKey, venueDestination, wedding } from "../site-content";
 
 function calendarDate(value: string) {
   return new Date(value).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
@@ -20,7 +20,7 @@ export function GET() {
     `DTSTART:${startsAt}`,
     `DTEND:${calendarDate(wedding.endsAt)}`,
     `SUMMARY:${calendarText(`Wedding of ${coupleName}`)}`,
-    `LOCATION:${calendarText(`${wedding.venueName}, ${wedding.venueDescription}`)}`,
+    ...(venueDestination ? [`LOCATION:${calendarText(venueDestination)}`] : []),
     "END:VEVENT",
     "END:VCALENDAR",
   ];

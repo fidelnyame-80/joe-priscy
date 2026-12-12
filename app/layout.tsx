@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { coupleName, photos } from "./site-content";
+import { coupleName, heroPhotos } from "./site-content";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <head>
-        <link rel="preload" href={photos.hero} as="image" fetchPriority="high" />
+        <link rel="preload" href={heroPhotos[0].src} as="image" fetchPriority="high" />
         <link
           rel="preload"
           href="/fonts/parisienne-normal-400.woff2"

@@ -12,7 +12,7 @@ import GiftDetails from "./components/GiftDetails";
 import ScrollReveal from "./components/ScrollReveal";
 import LoveDecorations, { InvitationLoveArt } from "./components/LoveDecorations";
 import WeddingLoader from "./components/WeddingLoader";
-import { colours, couple, coupleName, dateDisplay, dateStamp, heroPhotos, photos, questions, timeDisplay, wedding } from "./site-content";
+import { colours, couple, coupleName, dateDisplay, dateStamp, hasProgramme, heroPhotos, photos, questions, storyPhotos, timeDisplay, venueDestination, wedding } from "./site-content";
 import { configured } from "./lib/r2";
 
 type PhotoSlotProps = {
@@ -94,16 +94,6 @@ export default function Home() {
           </ScrollReveal>
         </section>
 
-        <section className="moments" id="moments" aria-labelledby="moments-heading">
-          <ScrollReveal className="moments__intro">
-            <p className="section-kicker">A LITTLE LOOK AT US</p>
-            <h2 id="moments-heading">Our kind of <em>forever</em></h2>
-            <p>A few little moments, one big love. We can&apos;t wait to make more memories with you.</p>
-          </ScrollReveal>
-          <ScrollReveal><MomentsCarousel /></ScrollReveal>
-          <ScrollReveal delay={0.12}><p className="moments__caption">the best is yet to come <span aria-hidden="true">♥</span></p></ScrollReveal>
-        </section>
-
         <section className="service-preview" id="order-of-service" aria-labelledby="service-preview-heading">
           <ScrollReveal className="service-preview__inner">
             <div className="service-preview__corner service-preview__corner--tl" aria-hidden="true">✿</div>
@@ -116,48 +106,20 @@ export default function Home() {
               <svg viewBox="0 0 310 50" fill="none"><path d="M4 25h94c25 0 26-20 9-20-18 0-8 40 48 20 56-20 66 20 48 20-17 0-16-20 9-20h94" stroke="currentColor" strokeWidth="1.5"/><path d="M155 16l8 9-8 9-8-9z" fill="currentColor"/></svg>
             </div>
             <h2 id="service-preview-heading">Order of <em>Service</em></h2>
-            <p className="service-preview__subtitle">A beautiful beginning, one sacred moment at a time.</p>
-            <div className="service-preview__details" aria-label="Programme highlights">
+            <p className="service-preview__subtitle">
+              {hasProgramme ? "A beautiful beginning, one sacred moment at a time." : "The wedding programme will be shared soon."}
+            </p>
+            {hasProgramme && <div className="service-preview__details" aria-label="Programme highlights">
               <span>THE PROCESSION</span><b aria-hidden="true">✦</b>
               <span>THE VOWS</span><b aria-hidden="true">✦</b>
               <span>THE BLESSING</span>
-            </div>
+            </div>}
             <a className="service-preview__button" href="/order-of-service">
               <span>Tap to View Order of Service</span>
             </a>
             <span className="service-preview__button-heart" aria-hidden="true">♡</span>
             <p className="service-preview__footnote">{couple.first} <span>&amp;</span> {couple.second} · Forever starts here</p>
           </ScrollReveal>
-        </section>
-
-        <section className="photo-gallery" id="gallery" aria-labelledby="gallery-heading">
-          <ScrollReveal className="photo-gallery__intro">
-            <p className="section-kicker">THE PHOTO GALLERY</p>
-            <h2 id="gallery-heading">Little pieces of <em>forever</em></h2>
-            <p>Our favourite moments, gathered in one place.</p>
-          </ScrollReveal>
-          <ScrollReveal><PhotoGallery /></ScrollReveal>
-        </section>
-
-        <section className="colour-story" aria-labelledby="colour-heading">
-          <ScrollReveal>
-            <p className="section-kicker">A LITTLE INSPIRATION</p>
-            <h2 id="colour-heading">{colours.title}</h2>
-            <p>{colours.description}</p>
-            <div className="colour-story__palette" aria-label="Wedding colours">
-              {colours.swatches.map(({ name, hex }) => <span key={name} style={{ background: hex }}>{name}</span>)}
-            </div>
-          </ScrollReveal>
-        </section>
-
-        <section className="info-band venue" id="venue" aria-labelledby="venue-heading" style={{ backgroundImage: `url("${photos.venue}")` }}>
-          <ScrollReveal><Reveal className="info-band__copy venue__copy">
-            <p className="section-kicker">WHERE WE&apos;LL GATHER</p>
-            <h2 id="venue-heading">THE VENUE</h2>
-            <p className="venue__name">{wedding.venueName}</p>
-            <p className="venue__address">{wedding.venueDescription}</p>
-            <VenueDirections />
-          </Reveal></ScrollReveal>
         </section>
 
         <section className="info-band rsvp-band" id="rsvp" aria-labelledby="rsvp-heading">
@@ -180,6 +142,55 @@ export default function Home() {
                 ))}
               </ul>
             </div>}
+          </Reveal></ScrollReveal>
+        </section>
+
+        <section className="moments" id="moments" aria-labelledby="moments-heading">
+          <div>
+            <ScrollReveal className="moments__intro">
+              <p className="section-kicker">A LITTLE LOOK AT US</p>
+              <h2 id="moments-heading">Our kind of <em>forever</em></h2>
+              <p>{storyPhotos.length > 0
+                ? "A few favourite moments from our journey together."
+                : "We’ll share photos from our journey together here soon."}</p>
+            </ScrollReveal>
+            {storyPhotos.length > 0 && <ScrollReveal><MomentsCarousel /></ScrollReveal>}
+            <ScrollReveal delay={0.12}><a className="moments__story-link" href="#history">Read our story <span aria-hidden="true">↓</span></a></ScrollReveal>
+          </div>
+        </section>
+
+        <section className="photo-gallery" id="gallery" aria-labelledby="gallery-heading">
+          <ScrollReveal className="photo-gallery__intro">
+            <p className="section-kicker">THE PHOTO GALLERY</p>
+            <h2 id="gallery-heading">Little pieces of <em>forever</em></h2>
+            <p>From our school days to the days before the wedding.</p>
+          </ScrollReveal>
+          <ScrollReveal><PhotoGallery /></ScrollReveal>
+        </section>
+
+        <section className="colour-story" aria-labelledby="colour-heading">
+          <ScrollReveal>
+            <p className="section-kicker">A LITTLE INSPIRATION</p>
+            <h2 id="colour-heading">{colours.title}</h2>
+            <p>{colours.description}</p>
+            <div className="colour-story__palette" aria-label="Wedding colours">
+              {colours.swatches.map(({ name, hex, text }) => <span key={name} style={{ background: hex, color: text }}>{name}</span>)}
+            </div>
+          </ScrollReveal>
+        </section>
+
+        <section
+          className="info-band venue"
+          id="venue"
+          aria-labelledby="venue-heading"
+          style={photos.venue ? { backgroundImage: `url("${photos.venue}")` } : undefined}
+        >
+          <ScrollReveal><Reveal className="info-band__copy venue__copy">
+            <p className="section-kicker">WHERE WE&apos;LL GATHER</p>
+            <h2 id="venue-heading">THE VENUE</h2>
+            <p className="venue__name">{wedding.venueName || "Venue details coming soon"}</p>
+            {wedding.venueDescription && <p className="venue__address">{wedding.venueDescription}</p>}
+            {venueDestination && <VenueDirections />}
           </Reveal></ScrollReveal>
         </section>
 

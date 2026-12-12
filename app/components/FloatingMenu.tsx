@@ -6,11 +6,11 @@ import { gsap } from "gsap";
 const menuItems = [
   { href: "#top", label: "Home", icon: "home" },
   { href: "#our-day", label: "Our day", icon: "calendar" },
-  { href: "#moments", label: "Our story", icon: "heart" },
   { href: "/order-of-service", label: "Order of service", icon: "programme" },
+  { href: "#rsvp", label: "Show us some love", icon: "gift" },
+  { href: "#history", label: "Our story", icon: "heart" },
   { href: "#gallery", label: "Photo gallery", icon: "gallery" },
   { href: "#venue", label: "Venue", icon: "pin" },
-  { href: "#rsvp", label: "Show us some love", icon: "gift" },
   { href: "#memories", label: "Wedding memories", icon: "camera" },
   { href: "#quiz", label: "Couple quiz", icon: "quiz" },
   { href: "#bingo", label: "Wedding bingo", icon: "bingo" },
