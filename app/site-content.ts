@@ -125,7 +125,7 @@ export const storyMilestones = [
   {
     label: "After graduation",
     title: "National service",
-    description: "After graduation came our National Service Scheme (NSS) days.",
+    description: "Doing our national service together at the same company was so fun.",
     photos: [memories.vests, memories.coveralls],
   },
   {
