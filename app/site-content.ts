@@ -197,6 +197,7 @@ export const programme = {
     "Reverend MAS Lasidzi",
     "Pastor Eric Goodman Lartey",
     "Pastor Bernard Adjei Ayetey",
+    "Apostle Eric Asare",
   ],
   mc: "Pastor Emmanuel Shammah",
   ceremony: [
