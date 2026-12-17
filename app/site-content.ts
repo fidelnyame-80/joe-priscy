@@ -198,6 +198,7 @@ export const programme = {
     "Pastor Eric Goodman Lartey",
     "Pastor Bernard Adjei Ayetey",
     "Apostle Eric Asare",
+    "Pastor Joshua Kisseh Tetteh",
   ],
   mc: "Pastor Benjamin Debrah Darko",
   ceremony: [
