@@ -232,6 +232,7 @@ export const programme = {
     "Both Families",
     "Bridal Team",
     "Church Members (Mega Church, Jesus Is the Master Church, Well of Salvation)",
+    "First Love Church, Sunyani",
     "Staff from TFC",
     "Staff from Mantrac",
     "Mechanical Engineering Class",
@@ -240,7 +241,6 @@ export const programme = {
     "Old Students of Peters Academy",
     "Old Students of Ghana National College",
     "Old Students of Afua Kobi SHS",
-    "First Love Sunyani",
     "All Friends and Well-Wishers",
   ],
 };
