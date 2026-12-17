@@ -239,6 +239,7 @@ export const programme = {
     "Old Students of Peters Academy",
     "Old Students of Ghana National College",
     "Old Students of Afua Kobi SHS",
+    "First Love Sunyani",
     "All Friends and Well-Wishers",
   ],
 };
