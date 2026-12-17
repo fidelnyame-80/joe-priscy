@@ -199,7 +199,7 @@ export const programme = {
     "Pastor Bernard Adjei Ayetey",
     "Apostle Eric Asare",
   ],
-  mc: "Pastor Emmanuel Shammah",
+  mc: "Pastor Benjamin Debrah Darko",
   ceremony: [
     "Arrival of Guests",
     "Opening Prayer",
