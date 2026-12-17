@@ -8,6 +8,47 @@ export const metadata: Metadata = {
   description: `Order of ceremony for the wedding of ${coupleName}.`,
 };
 
+const hymnTitle = "Showers of Blessings";
+
+const hymnVerses = [
+  ["There shall be showers of blessing:","This is the promise of love;","There shall be seasons refreshing,","Sent from the Saviour above."],
+  ["There shall be showers of blessing,","Precious reviving again;","Over the hills and the valleys,","Sound of abundance of rain."],
+  ["There shall be showers of blessing:","Send them upon us, O Lord;","Grant to us now a refreshing,","Come, and now honour Thy Word."],
+  ["There shall be showers of blessing:","Oh, that today they might fall,","Now as to God we’re confessing,","Now as on Jesus we call!"],
+  ["There shall be showers of blessing,","If we but trust and obey;","There shall be seasons refreshing,","If we let God have His way."],
+];
+
+const hymnRefrain = [
+  "Showers of blessing,",
+  "Showers of blessing we need;",
+  "Mercy drops round us are falling,",
+  "But for the showers we plead.",
+];
+
+function ShowersOfBlessings() {
+  return (
+    <section className="programme__hymn programme__hymn--inline" aria-labelledby="showers-of-blessings-title">
+      <h3 id="showers-of-blessings-title">{hymnTitle}</h3>
+      {hymnVerses.map((lines, index) => (
+        <div className="programme__stanza" key={index}>
+          <p className="programme__hymn-chorus-label">Verse {index + 1}</p>
+          <p className="programme__hymn-verse">
+            {lines.map((line) => <span key={line}>{line}<br /></span>)}
+          </p>
+          {index === 0 && (
+            <>
+              <p className="programme__hymn-chorus-label">Refrain · After each verse</p>
+              <p className="programme__hymn-verse">
+                {hymnRefrain.map((line) => <span key={line}>{line}<br /></span>)}
+              </p>
+            </>
+          )}
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function People({ title, names }: { title: string; names: string[] }) {
   return <section className="programme__people">
     <h3>{title}</h3>
@@ -59,11 +100,12 @@ export default function OrderOfServicePage() {
           <div id="ceremony" className="programme__section-title programme__section-title--ceremony"><span>02</span><h2>Order of Service</h2></div>
           <ol className="programme__ceremony">
             {programme.ceremony.map((title, index) => (
-              <li key={title} id={title.startsWith("Hymn —") ? "hymns" : undefined} className="programme__ceremony-entry">
+              <li key={title} id={title === `Hymn — ${hymnTitle}` ? "hymns" : undefined} className="programme__ceremony-entry">
                 <div className="programme__ceremony-item">
                   <span className="programme__number">{String(index + 1).padStart(2, "0")}</span>
                   <span>{title}</span>
                 </div>
+                {title === `Hymn — ${hymnTitle}` && <ShowersOfBlessings />}
               </li>
             ))}
           </ol>
